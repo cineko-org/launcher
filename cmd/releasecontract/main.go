@@ -206,7 +206,7 @@ func validateRelease(release *releasepb.LauncherRelease) error {
 }
 
 func releaseArtifact(path string, publicURL string, executable string) (*releasepb.Artifact, error) {
-	info, err := os.Stat(filepath.Clean(path))
+	info, err := os.Stat(filepath.Clean(path)) // #nosec G703 -- the operator names the release artifact on the command line.
 	if err != nil {
 		return nil, err
 	}

@@ -1,6 +1,6 @@
 .PHONY: behavior-contract-check build check contract-check contract-release-check coverage desktop frontend-check install-wails lint security storybook storybook-build test workflow-check
 
-GOLANGCI_LINT_VERSION ?= v2.13.1
+GOLANGCI_LINT_VERSION ?= v2.16.0
 GOVULNCHECK_VERSION ?= v1.6.0
 ACTIONLINT_VERSION ?= v1.7.10
 GO_FILES := $(shell find . -path './vendor' -prune -o -path './frontend' -prune -o -name '*.go' -type f -print)
@@ -38,7 +38,7 @@ test:
 
 contract-check:
 	@! grep -Eq '^replace github.com/cineko-org/contracts/v3' go.mod
-	grep -Eq '^# github.com/cineko-org/contracts/v3 v3.7.0$$' vendor/modules.txt
+	grep -Eq '^# github.com/cineko-org/contracts/v3 v3.8.0$$' vendor/modules.txt
 
 contract-release-check: contract-check
 
