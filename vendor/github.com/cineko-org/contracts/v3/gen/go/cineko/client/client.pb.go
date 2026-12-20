@@ -2665,6 +2665,7 @@ type Monitor struct {
 	xxx_hidden_SeatCount              int32                  `protobuf:"varint,14,opt,name=seat_count,json=seatCount"`
 	xxx_hidden_SeatType               *string                `protobuf:"bytes,15,opt,name=seat_type,json=seatType"`
 	xxx_hidden_WatchCancellationSeats bool                   `protobuf:"varint,16,opt,name=watch_cancellation_seats,json=watchCancellationSeats"`
+	xxx_hidden_MinDaysAhead           int32                  `protobuf:"varint,17,opt,name=min_days_ahead,json=minDaysAhead"`
 	XXX_raceDetectHookData            protoimpl.RaceDetectHookData
 	XXX_presence                      [1]uint32
 	unknownFields                     protoimpl.UnknownFields
@@ -2829,29 +2830,36 @@ func (x *Monitor) GetWatchCancellationSeats() bool {
 	return false
 }
 
+func (x *Monitor) GetMinDaysAhead() int32 {
+	if x != nil {
+		return x.xxx_hidden_MinDaysAhead
+	}
+	return 0
+}
+
 func (x *Monitor) SetId(v string) {
 	x.xxx_hidden_Id = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 17)
 }
 
 func (x *Monitor) SetUserId(v string) {
 	x.xxx_hidden_UserId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 17)
 }
 
 func (x *Monitor) SetPresetId(v string) {
 	x.xxx_hidden_PresetId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 17)
 }
 
 func (x *Monitor) SetMovieId(v string) {
 	x.xxx_hidden_MovieId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 17)
 }
 
 func (x *Monitor) SetMovieTitle(v string) {
 	x.xxx_hidden_MovieTitle = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 17)
 }
 
 func (x *Monitor) SetTargetWeekdays(v []int32) {
@@ -2876,7 +2884,7 @@ func (x *Monitor) SetLastCheckedAt(v *timestamppb.Timestamp) {
 
 func (x *Monitor) SetReservationId(v string) {
 	x.xxx_hidden_ReservationId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 17)
 }
 
 func (x *Monitor) SetCreatedAt(v *timestamppb.Timestamp) {
@@ -2889,17 +2897,22 @@ func (x *Monitor) SetUpdatedAt(v *timestamppb.Timestamp) {
 
 func (x *Monitor) SetSeatCount(v int32) {
 	x.xxx_hidden_SeatCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 17)
 }
 
 func (x *Monitor) SetSeatType(v string) {
 	x.xxx_hidden_SeatType = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 17)
 }
 
 func (x *Monitor) SetWatchCancellationSeats(v bool) {
 	x.xxx_hidden_WatchCancellationSeats = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 16)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 17)
+}
+
+func (x *Monitor) SetMinDaysAhead(v int32) {
+	x.xxx_hidden_MinDaysAhead = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 17)
 }
 
 func (x *Monitor) HasId() bool {
@@ -3007,6 +3020,13 @@ func (x *Monitor) HasWatchCancellationSeats() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 15)
 }
 
+func (x *Monitor) HasMinDaysAhead() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 16)
+}
+
 func (x *Monitor) ClearId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Id = nil
@@ -3076,6 +3096,11 @@ func (x *Monitor) ClearWatchCancellationSeats() {
 	x.xxx_hidden_WatchCancellationSeats = false
 }
 
+func (x *Monitor) ClearMinDaysAhead() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 16)
+	x.xxx_hidden_MinDaysAhead = 0
+}
+
 type Monitor_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -3095,6 +3120,9 @@ type Monitor_builder struct {
 	SeatCount              *int32
 	SeatType               *string
 	WatchCancellationSeats *bool
+	// Showtimes on a date fewer than this many days after the local today are
+	// never booked. 0 allows today; 1 starts from tomorrow.
+	MinDaysAhead *int32
 }
 
 func (b0 Monitor_builder) Build() *Monitor {
@@ -3102,23 +3130,23 @@ func (b0 Monitor_builder) Build() *Monitor {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Id != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 17)
 		x.xxx_hidden_Id = b.Id
 	}
 	if b.UserId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 17)
 		x.xxx_hidden_UserId = b.UserId
 	}
 	if b.PresetId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 17)
 		x.xxx_hidden_PresetId = b.PresetId
 	}
 	if b.MovieId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 17)
 		x.xxx_hidden_MovieId = b.MovieId
 	}
 	if b.MovieTitle != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 17)
 		x.xxx_hidden_MovieTitle = b.MovieTitle
 	}
 	x.xxx_hidden_TargetWeekdays = b.TargetWeekdays
@@ -3127,22 +3155,26 @@ func (b0 Monitor_builder) Build() *Monitor {
 	x.xxx_hidden_State = b.State
 	x.xxx_hidden_LastCheckedAt = b.LastCheckedAt
 	if b.ReservationId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 17)
 		x.xxx_hidden_ReservationId = b.ReservationId
 	}
 	x.xxx_hidden_CreatedAt = b.CreatedAt
 	x.xxx_hidden_UpdatedAt = b.UpdatedAt
 	if b.SeatCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 17)
 		x.xxx_hidden_SeatCount = *b.SeatCount
 	}
 	if b.SeatType != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 17)
 		x.xxx_hidden_SeatType = b.SeatType
 	}
 	if b.WatchCancellationSeats != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 16)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 17)
 		x.xxx_hidden_WatchCancellationSeats = *b.WatchCancellationSeats
+	}
+	if b.MinDaysAhead != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 17)
+		x.xxx_hidden_MinDaysAhead = *b.MinDaysAhead
 	}
 	return m0
 }
@@ -8621,7 +8653,7 @@ const file_cineko_client_client_proto_rawDesc = "" +
 	"\x06failed\x18\x05 \x01(\v2\x1c.cineko.client.MonitorFailedH\x00R\x06failed\x129\n" +
 	"\astopped\x18\x06 \x01(\v2\x1d.cineko.client.MonitorStoppedH\x00R\astopped\x12O\n" +
 	"\x0fpayment_unknown\x18\a \x01(\v2$.cineko.client.MonitorPaymentUnknownH\x00R\x0epaymentUnknownB\x0e\n" +
-	"\x05state\x12\x05\xbaH\x02\b\x01\"\xd8\x05\n" +
+	"\x05state\x12\x05\xbaH\x02\b\x01\"\x89\x06\n" +
 	"\aMonitor\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1b\n" +
@@ -8645,7 +8677,8 @@ const file_cineko_client_client_proto_rawDesc = "" +
 	"\n" +
 	"seat_count\x18\x0e \x01(\x05B\t\xbaH\x06\x1a\x04\x18\b(\x01R\tseatCount\x12$\n" +
 	"\tseat_type\x18\x0f \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bseatType\x128\n" +
-	"\x18watch_cancellation_seats\x18\x10 \x01(\bR\x16watchCancellationSeats\"\xb5\x06\n" +
+	"\x18watch_cancellation_seats\x18\x10 \x01(\bR\x16watchCancellationSeats\x12/\n" +
+	"\x0emin_days_ahead\x18\x11 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\x1e(\x00R\fminDaysAhead\"\xb5\x06\n" +
 	"\vReservation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n" +

@@ -384,7 +384,8 @@ func runClient(
 		cancel()
 		_ = command.Process.Kill()
 		select {
-		case <-processDone:
+		case waitErr := <-processDone:
+			_ = waitErr // Startup already failed; the killed process's exit status adds nothing.
 		case <-time.After(time.Second):
 		}
 		return false, fmt.Errorf("start Cineko Client: %w", err)

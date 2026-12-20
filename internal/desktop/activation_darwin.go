@@ -51,7 +51,7 @@ func cinekoLauncherQuitRequested() {
 
 var platformQuitClient = func(pid int) error {
 	if C.cineko_request_client_quit(C.int(pid)) == 0 {
-		return fmt.Errorf("Client pid %d is not running", pid)
+		return fmt.Errorf("client pid %d is not running", pid)
 	}
 	return nil
 }
